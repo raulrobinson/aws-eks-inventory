@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+inventory:
+  accounts:
+    - name: ${AWS_NAME:default}
+      region: ${AWS_REGION:us-east-1}
+      awsProfile: ${AWS_PROFILE:default}
+
+  ignoredNamespaces:
+    - kube-system
+    - cert-manager
+    - amazon-cloudwatch
+    - datadog
+    - dynatrace
+    - external-secrets
+    - kubecost
+    - opentelemetry-operator-system
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+  level:
+    root: INFO
+    co.com.pragma: INFO
